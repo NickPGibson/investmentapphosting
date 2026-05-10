@@ -82067,15 +82067,15 @@ iH(a){return this.a56(a)},
 a56(a){var s=0,r=A.J(t.H),q=this,p,o,n,m,l,k,j,i,h,g
 var $async$iH=A.K(function(b,c){if(b===1)return A.G(c,r)
 for(;;)switch(s){case 0:s=2
-return A.C(a.tK("      CREATE TABLE clients(\n        uuid TEXT PRIMARY KEY,\n        name TEXT,\n        portfolioValue TEXT,\n        imageUri TEXT,\n        risk_strategy TEXT\n      )\n    "),$async$iH)
+return A.C(a.tK("      CREATE TABLE IF NOT EXISTS clients(\n        uuid TEXT PRIMARY KEY,\n        name TEXT,\n        portfolioValue TEXT,\n        imageUri TEXT,\n        risk_strategy TEXT\n      )\n    "),$async$iH)
 case 2:s=3
-return A.C(a.tK("      CREATE TABLE assets(\n        isin TEXT PRIMARY KEY,\n        name TEXT,\n        imageUri TEXT,\n        risk_rating TEXT\n      )\n    "),$async$iH)
+return A.C(a.tK("      CREATE TABLE IF NOT EXISTS assets(\n        isin TEXT PRIMARY KEY,\n        name TEXT,\n        imageUri TEXT,\n        risk_rating TEXT\n      )\n    "),$async$iH)
 case 3:s=4
-return A.C(a.tK("      CREATE TABLE holdings(\n        clientUuid TEXT,\n        assetIsin TEXT,\n        quantity INTEGER,\n        PRIMARY KEY (clientUuid, assetIsin),\n        FOREIGN KEY (clientUuid) REFERENCES clients(uuid),\n        FOREIGN KEY (assetIsin) REFERENCES assets(isin)\n      )\n    "),$async$iH)
+return A.C(a.tK("      CREATE TABLE IF NOT EXISTS holdings(\n        clientUuid TEXT,\n        assetIsin TEXT,\n        quantity INTEGER,\n        PRIMARY KEY (clientUuid, assetIsin),\n        FOREIGN KEY (clientUuid) REFERENCES clients(uuid),\n        FOREIGN KEY (assetIsin) REFERENCES assets(isin)\n      )\n    "),$async$iH)
 case 4:s=5
-return A.C(a.tK("CREATE INDEX holdings_assetIsin_index ON holdings(assetIsin)"),$async$iH)
+return A.C(a.tK("CREATE INDEX IF NOT EXISTS holdings_assetIsin_index ON holdings(assetIsin)"),$async$iH)
 case 5:s=6
-return A.C(a.tK("CREATE INDEX holdings_clientUuid_index ON holdings(clientUuid)"),$async$iH)
+return A.C(a.tK("CREATE INDEX IF NOT EXISTS holdings_clientUuid_index ON holdings(clientUuid)"),$async$iH)
 case 6:p=q.a,o=p.a,n=t.N,m=t.X,l=0
 case 7:if(!(l<3)){s=9
 break}k=o[l]
